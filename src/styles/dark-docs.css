@@ -1,0 +1,1014 @@
+/* Docs Dark Mode v1.2.0 - Deeper high-contrast dark styling for docs.google.com */
+
+@media screen {
+  /* =====================================================================
+     Theme Tokens & Native Google Material 3 / Drive Token Overrides
+     ===================================================================== */
+  html[data-gddm-enabled="true"] {
+    color-scheme: dark !important;
+
+    --gddm-bg-base: #07080a;
+    --gddm-bg-chrome: #0d0f13;
+    --gddm-bg-surface: #14171d;
+    --gddm-bg-elevated: #1b1f28;
+    --gddm-bg-hover: #252b38;
+    --gddm-border: #242936;
+    --gddm-text-primary: #eef1f7;
+    --gddm-text-secondary: #9da8bd;
+    --gddm-accent: #7aa2f7;
+    --gddm-accent-soft: rgba(122, 162, 247, 0.24);
+    --gddm-accent-strong: #1e3f73;
+    --gddm-page-bg: #0b0c0f;
+    --gddm-page-filter: invert(0.96) hue-rotate(180deg) contrast(1.02) brightness(var(--gddm-page-brightness, 90%));
+    --gddm-icon-filter: invert(0.93) hue-rotate(180deg) brightness(1.18);
+    --gddm-shadow: 0 8px 28px rgba(0, 0, 0, 0.78);
+
+    /* Google Material 3 (--gm3-sys-color-*) native token overrides */
+    --gm3-sys-color-background: var(--gddm-bg-base);
+    --gm3-sys-color-on-background: var(--gddm-text-primary);
+    --gm3-sys-color-surface: var(--gddm-bg-chrome);
+    --gm3-sys-color-surface-dim: var(--gddm-bg-base);
+    --gm3-sys-color-surface-bright: var(--gddm-bg-elevated);
+    --gm3-sys-color-surface-container-lowest: var(--gddm-bg-base);
+    --gm3-sys-color-surface-container-low: var(--gddm-bg-chrome);
+    --gm3-sys-color-surface-container: var(--gddm-bg-surface);
+    --gm3-sys-color-surface-container-high: var(--gddm-bg-elevated);
+    --gm3-sys-color-surface-container-highest: var(--gddm-bg-hover);
+    --gm3-sys-color-surface-variant: var(--gddm-bg-elevated);
+    --gm3-sys-color-on-surface: var(--gddm-text-primary);
+    --gm3-sys-color-on-surface-variant: var(--gddm-text-secondary);
+    --gm3-sys-color-outline: #434b5f;
+    --gm3-sys-color-outline-variant: var(--gddm-border);
+    --gm3-sys-color-primary: var(--gddm-accent);
+    --gm3-sys-color-on-primary: #0b101b;
+    --gm3-sys-color-primary-container: var(--gddm-accent-strong);
+    --gm3-sys-color-on-primary-container: #f0f6ff;
+    --gm3-sys-color-secondary-container: var(--gddm-accent-soft);
+    --gm3-sys-color-on-secondary-container: var(--gddm-text-primary);
+    --gm3-sys-color-inverse-surface: var(--gddm-text-primary);
+    --gm3-sys-color-inverse-on-surface: var(--gddm-bg-base);
+
+    /* Google Drive / Docs (--dt-*) token overrides */
+    --dt-background: var(--gddm-bg-base);
+    --dt-surface: var(--gddm-bg-chrome);
+    --dt-surface-variant: var(--gddm-bg-surface);
+    --dt-on-surface: var(--gddm-text-primary);
+    --dt-on-surface-variant: var(--gddm-text-secondary);
+    --dt-outline: var(--gddm-border);
+    --dt-primary: var(--gddm-accent);
+    --dt-primary-container: var(--gddm-accent-strong);
+    --dt-on-primary-container: #f0f6ff;
+    --dt-secondary-container: var(--gddm-accent-soft);
+    --dt-on-secondary-container: var(--gddm-text-primary);
+
+    background-color: var(--gddm-bg-base) !important;
+    scrollbar-color: #363e50 var(--gddm-bg-base);
+  }
+
+  html[data-gddm-enabled="true"][data-gddm-theme="midnight"] {
+    --gddm-bg-base: #04070d;
+    --gddm-bg-chrome: #090e18;
+    --gddm-bg-surface: #101726;
+    --gddm-bg-elevated: #172135;
+    --gddm-bg-hover: #212e47;
+    --gddm-border: #202d45;
+    --gddm-text-primary: #eef3fa;
+    --gddm-text-secondary: #99abc7;
+    --gddm-accent: #60a5fa;
+    --gddm-accent-soft: rgba(96, 165, 250, 0.24);
+    --gddm-accent-strong: #1b3b6b;
+    --gddm-page-bg: #080c14;
+    --gddm-page-filter: invert(0.965) hue-rotate(180deg) contrast(1.03) brightness(var(--gddm-page-brightness, 90%));
+    scrollbar-color: #293852 var(--gddm-bg-base);
+  }
+
+  html[data-gddm-enabled="true"][data-gddm-theme="warm"] {
+    --gddm-bg-base: #0a0807;
+    --gddm-bg-chrome: #110e0c;
+    --gddm-bg-surface: #191511;
+    --gddm-bg-elevated: #221d17;
+    --gddm-bg-hover: #2d261f;
+    --gddm-border: #302821;
+    --gddm-text-primary: #f3ece2;
+    --gddm-text-secondary: #b5a898;
+    --gddm-accent: #e5ad6e;
+    --gddm-accent-soft: rgba(229, 173, 110, 0.24);
+    --gddm-accent-strong: #52391d;
+    --gddm-page-bg: #0e0c0a;
+    --gddm-page-filter: invert(0.95) hue-rotate(180deg) sepia(0.14) contrast(1.02) brightness(var(--gddm-page-brightness, 90%));
+    scrollbar-color: #3d342a var(--gddm-bg-base);
+  }
+
+  /* Custom scrollbars */
+  html[data-gddm-enabled="true"] ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  html[data-gddm-enabled="true"] ::-webkit-scrollbar-track {
+    background: var(--gddm-bg-base);
+  }
+
+  html[data-gddm-enabled="true"] ::-webkit-scrollbar-thumb {
+    background: var(--gddm-bg-hover);
+    border: 2px solid var(--gddm-bg-base);
+    border-radius: 6px;
+  }
+
+  html[data-gddm-enabled="true"] ::-webkit-scrollbar-thumb:hover {
+    background: var(--gddm-text-secondary);
+  }
+
+  /* Base body & root */
+  html[data-gddm-enabled="true"] body,
+  html[data-gddm-enabled="true"] .docs-gm {
+    background-color: var(--gddm-bg-base) !important;
+    color: var(--gddm-text-primary) !important;
+  }
+
+  /* =====================================================================
+     Editor UI Chrome (High-Specificity GM3 + Classic)
+     ===================================================================== */
+  html[data-gddm-enabled="true"] #docs-chrome,
+  html[data-gddm-enabled="true"] .docs-gm #docs-chrome,
+  html[data-gddm-enabled="true"] #docs-bars,
+  html[data-gddm-enabled="true"] .docs-gm #docs-bars,
+  html[data-gddm-enabled="true"] #docs-titlebar-container,
+  html[data-gddm-enabled="true"] .docs-gm #docs-titlebar-container,
+  html[data-gddm-enabled="true"] #docs-header,
+  html[data-gddm-enabled="true"] #docs-header:not(.docs-hub-appbar),
+  html[data-gddm-enabled="true"] .docs-gm #docs-header:not(.docs-hub-appbar),
+  html[data-gddm-enabled="true"] #docs-header-container,
+  html[data-gddm-enabled="true"] .docs-titlebar-buttons,
+  html[data-gddm-enabled="true"] #docs-branding-container,
+  html[data-gddm-enabled="true"] #docs-menubar,
+  html[data-gddm-enabled="true"] .docs-title-outer,
+  html[data-gddm-enabled="true"] .docs-title-inner,
+  html[data-gddm-enabled="true"] .docs-titlebar-badges {
+    background-color: var(--gddm-bg-chrome) !important;
+    color: var(--gddm-text-primary) !important;
+    border-color: var(--gddm-border) !important;
+    box-shadow: none !important;
+  }
+
+  html[data-gddm-enabled="true"] .docs-title-input,
+  html[data-gddm-enabled="true"] .docs-title-input-label-inner,
+  html[data-gddm-enabled="true"] .docs-title-widget input {
+    background-color: transparent !important;
+    color: var(--gddm-text-primary) !important;
+  }
+
+  html[data-gddm-enabled="true"] .docs-title-input:hover,
+  html[data-gddm-enabled="true"] .docs-title-input:focus {
+    background-color: var(--gddm-bg-surface) !important;
+    border-color: var(--gddm-border) !important;
+  }
+
+  html[data-gddm-enabled="true"] .menu-button,
+  html[data-gddm-enabled="true"] .goog-control,
+  html[data-gddm-enabled="true"] #docs-notice,
+  html[data-gddm-enabled="true"] .docs-save-indicator-badge,
+  html[data-gddm-enabled="true"] .docs-titlebar-badges,
+  html[data-gddm-enabled="true"] #docs-menubar .menu-button {
+    color: var(--gddm-text-primary) !important;
+  }
+
+  html[data-gddm-enabled="true"] .menu-button:hover,
+  html[data-gddm-enabled="true"] .menu-button.goog-control-hover,
+  html[data-gddm-enabled="true"] .menu-button.goog-control-open,
+  html[data-gddm-enabled="true"] .docs-menubar .goog-control-hover,
+  html[data-gddm-enabled="true"] .docs-menubar .goog-control-open {
+    background-color: var(--gddm-bg-hover) !important;
+    color: var(--gddm-text-primary) !important;
+  }
+
+  /* Primary Share CTA (deep high-contrast blue instead of blinding #c2e7ff) */
+  html[data-gddm-enabled="true"] #docs-titlebar-share-client-button,
+  html[data-gddm-enabled="true"] .docs-titlebar-share-client-button,
+  html[data-gddm-enabled="true"] #docs-titlebar-share-client-button > button,
+  html[data-gddm-enabled="true"] #docs-titlebar-share-client-button > div,
+  html[data-gddm-enabled="true"] #docs-titlebar-share-client-button .goog-button-base-box,
+  html[data-gddm-enabled="true"] #docs-titlebar-share-client-button .goog-flat-button,
+  html[data-gddm-enabled="true"] .docs-gm #docs-titlebar-share-client-button .goog-flat-button {
+    background-color: var(--gddm-accent-strong) !important;
+    color: #f0f6ff !important;
+    border-color: var(--gddm-accent) !important;
+  }
+
+  html[data-gddm-enabled="true"] #docs-titlebar-share-client-button span,
+  html[data-gddm-enabled="true"] .docs-titlebar-share-client-button span {
+    background-color: transparent !important;
+    color: #f0f6ff !important;
+  }
+
+  html[data-gddm-enabled="true"] #docs-titlebar-share-client-button:hover,
+  html[data-gddm-enabled="true"] .docs-titlebar-share-client-button:hover,
+  html[data-gddm-enabled="true"] #docs-titlebar-share-client-button > button:hover,
+  html[data-gddm-enabled="true"] #docs-titlebar-share-client-button > div:hover,
+  html[data-gddm-enabled="true"] .docs-gm #docs-titlebar-share-client-button .goog-flat-button:hover {
+    background-color: #285396 !important;
+    color: #ffffff !important;
+  }
+
+  /* Header & Titlebar Buttons (eliminate remaining white buttons) */
+  html[data-gddm-enabled="true"] #docs-chrome button:not(#docs-titlebar-share-client-button):not(.docs-titlebar-share-client-button),
+  html[data-gddm-enabled="true"] #docs-chrome [role="button"]:not(#docs-titlebar-share-client-button):not(.docs-titlebar-share-client-button),
+  html[data-gddm-enabled="true"] #docs-header .jfk-button,
+  html[data-gddm-enabled="true"] #docs-header .docs-material-button,
+  html[data-gddm-enabled="true"] #docs-header .docs-material-gm-button,
+  html[data-gddm-enabled="true"] #docs-omnibox-toolbar button,
+  html[data-gddm-enabled="true"] #docs-omnibox-toolbar [role="button"],
+  html[data-gddm-enabled="true"] .docs-titlebar-buttons .goog-flat-button:not(#docs-titlebar-share-client-button),
+  html[data-gddm-enabled="true"] #docs-meet-in-editors-entrypointbutton,
+  html[data-gddm-enabled="true"] #docos-stream-toolbar-button,
+  html[data-gddm-enabled="true"] #docs-revisions-appbarbutton {
+    background-color: transparent !important;
+    color: var(--gddm-text-primary) !important;
+    border-color: var(--gddm-border) !important;
+    box-shadow: none !important;
+  }
+
+  html[data-gddm-enabled="true"] #docs-chrome button:not(#docs-titlebar-share-client-button):not(.docs-titlebar-share-client-button):hover,
+  html[data-gddm-enabled="true"] #docs-chrome [role="button"]:not(#docs-titlebar-share-client-button):not(.docs-titlebar-share-client-button):hover,
+  html[data-gddm-enabled="true"] #docs-header .jfk-button:hover,
+  html[data-gddm-enabled="true"] #docs-header .docs-material-button:hover,
+  html[data-gddm-enabled="true"] #docs-header .docs-material-gm-button:hover,
+  html[data-gddm-enabled="true"] #docs-omnibox-toolbar button:hover,
+  html[data-gddm-enabled="true"] #docs-omnibox-toolbar [role="button"]:hover,
+  html[data-gddm-enabled="true"] .docs-titlebar-buttons .goog-flat-button:not(#docs-titlebar-share-client-button):hover,
+  html[data-gddm-enabled="true"] #docs-meet-in-editors-entrypointbutton:hover,
+  html[data-gddm-enabled="true"] #docos-stream-toolbar-button:hover,
+  html[data-gddm-enabled="true"] #docs-revisions-appbarbutton:hover {
+    background-color: var(--gddm-bg-hover) !important;
+  }
+
+  /* Main Toolbar, GM3 Pill & Omnibox */
+  html[data-gddm-enabled="true"] #docs-toolbar-wrapper,
+  html[data-gddm-enabled="true"] .docs-gm #docs-toolbar-wrapper,
+  html[data-gddm-enabled="true"] .docs-main-toolbars,
+  html[data-gddm-enabled="true"] .docs-gm .docs-main-toolbars,
+  html[data-gddm-enabled="true"] #docs-toolbar,
+  html[data-gddm-enabled="true"] #docs-primary-toolbars,
+  html[data-gddm-enabled="true"] .docs-gm #docs-primary-toolbars,
+  html[data-gddm-enabled="true"] .goog-toolbar,
+  html[data-gddm-enabled="true"] #docs-toolbar-mode-switcher,
+  html[data-gddm-enabled="true"] #docs-side-toolbar-container,
+  html[data-gddm-enabled="true"] .docs-toolbar-more-bubble,
+  html[data-gddm-enabled="true"] #docs-omnibox-toolbar {
+    background-color: var(--gddm-bg-surface) !important;
+    color: var(--gddm-text-primary) !important;
+    border-color: var(--gddm-border) !important;
+    box-shadow: none !important;
+  }
+
+  html[data-gddm-enabled="true"] .docs-omnibox-input,
+  html[data-gddm-enabled="true"] .docs-gm .docs-omnibox-input {
+    background-color: var(--gddm-bg-elevated) !important;
+    color: var(--gddm-text-primary) !important;
+    border-color: var(--gddm-border) !important;
+  }
+
+  html[data-gddm-enabled="true"] .docs-omnibox-input::placeholder {
+    color: var(--gddm-text-secondary) !important;
+  }
+
+  html[data-gddm-enabled="true"] .docs-omnibox-autocomplete,
+  html[data-gddm-enabled="true"] .docs-omnibox-autocomplete .ac-row {
+    background-color: var(--gddm-bg-elevated) !important;
+    color: var(--gddm-text-primary) !important;
+    border-color: var(--gddm-border) !important;
+  }
+
+  html[data-gddm-enabled="true"] .docs-omnibox-autocomplete .ac-active,
+  html[data-gddm-enabled="true"] .docs-omnibox-autocomplete .ac-row:hover {
+    background-color: var(--gddm-bg-hover) !important;
+  }
+
+  /* Toolbar Buttons, Combo Boxes & Mode Switcher (no white boxes) */
+  html[data-gddm-enabled="true"] .goog-toolbar-button,
+  html[data-gddm-enabled="true"] .goog-toolbar-button-outer-box,
+  html[data-gddm-enabled="true"] .goog-toolbar-button-inner-box,
+  html[data-gddm-enabled="true"] .goog-toolbar-menu-button,
+  html[data-gddm-enabled="true"] .goog-toolbar-menu-button-outer-box,
+  html[data-gddm-enabled="true"] .goog-toolbar-menu-button-inner-box,
+  html[data-gddm-enabled="true"] .goog-toolbar-combo-button,
+  html[data-gddm-enabled="true"] .goog-toolbar-combo-button-outer-box,
+  html[data-gddm-enabled="true"] .goog-toolbar-combo-button-inner-box,
+  html[data-gddm-enabled="true"] .goog-toolbar-select,
+  html[data-gddm-enabled="true"] .goog-flat-menu-button,
+  html[data-gddm-enabled="true"] .docs-toolbar-button-split-left,
+  html[data-gddm-enabled="true"] .docs-toolbar-button-split-right,
+  html[data-gddm-enabled="true"] #fontSizeDecrement,
+  html[data-gddm-enabled="true"] #fontSizeIncrement,
+  html[data-gddm-enabled="true"] .docs-font-size-inc-dec-combobox,
+  html[data-gddm-enabled="true"] #docs-toolbar-wrapper button,
+  html[data-gddm-enabled="true"] #docs-toolbar-wrapper [role="button"],
+  html[data-gddm-enabled="true"] #docs-toolbar-wrapper [role="combobox"],
+  html[data-gddm-enabled="true"] #docs-toolbar-mode-switcher,
+  html[data-gddm-enabled="true"] #docs-toolbar-mode-switcher .goog-toolbar-menu-button-outer-box,
+  html[data-gddm-enabled="true"] #docs-toolbar-mode-switcher .goog-toolbar-menu-button-inner-box,
+  html[data-gddm-enabled="true"] .goog-toolbar-menu-button-caption,
+  html[data-gddm-enabled="true"] #docs-toolbar-mode-switcher .goog-toolbar-menu-button-caption {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    color: var(--gddm-text-primary) !important;
+    box-shadow: none !important;
+  }
+
+  html[data-gddm-enabled="true"] .goog-toolbar-combo-button-input,
+  html[data-gddm-enabled="true"] .docs-font-size-inc-dec-combobox input {
+    background-color: var(--gddm-bg-elevated) !important;
+    border: 1px solid var(--gddm-border) !important;
+    color: var(--gddm-text-primary) !important;
+  }
+
+  html[data-gddm-enabled="true"] .goog-toolbar-button-hover,
+  html[data-gddm-enabled="true"] .docs-gm .goog-toolbar-button-hover,
+  html[data-gddm-enabled="true"] .goog-toolbar-menu-button-hover,
+  html[data-gddm-enabled="true"] .docs-gm .goog-toolbar-menu-button-hover,
+  html[data-gddm-enabled="true"] .goog-toolbar-combo-button-hover,
+  html[data-gddm-enabled="true"] .goog-toolbar-button-open,
+  html[data-gddm-enabled="true"] .goog-toolbar-menu-button-open,
+  html[data-gddm-enabled="true"] .docs-gm .goog-toolbar-menu-button-open,
+  html[data-gddm-enabled="true"] #docs-toolbar-wrapper button:hover,
+  html[data-gddm-enabled="true"] #docs-toolbar-wrapper [role="button"]:hover,
+  html[data-gddm-enabled="true"] #fontSizeDecrement:hover,
+  html[data-gddm-enabled="true"] #fontSizeIncrement:hover {
+    background-color: var(--gddm-bg-hover) !important;
+    border-color: var(--gddm-border) !important;
+    color: var(--gddm-text-primary) !important;
+  }
+
+  /* Beat GM3 pale #d3e3fd checked button backgrounds */
+  html[data-gddm-enabled="true"] .goog-toolbar-button-checked,
+  html[data-gddm-enabled="true"] .docs-gm .goog-toolbar-button-checked,
+  html[data-gddm-enabled="true"] .goog-toolbar-button-checked .goog-toolbar-button-outer-box,
+  html[data-gddm-enabled="true"] .goog-toolbar-button-checked .goog-toolbar-button-inner-box,
+  html[data-gddm-enabled="true"] .docs-gm .goog-toolbar-button-checked .goog-toolbar-button-outer-box,
+  html[data-gddm-enabled="true"] .docs-gm .goog-toolbar-button-checked .goog-toolbar-button-inner-box,
+  html[data-gddm-enabled="true"] .goog-toolbar-button-active,
+  html[data-gddm-enabled="true"] .docs-gm .goog-toolbar-button-active {
+    background-color: var(--gddm-accent-soft) !important;
+    border-color: var(--gddm-accent) !important;
+    color: var(--gddm-text-primary) !important;
+  }
+
+  html[data-gddm-enabled="true"] .goog-toolbar-separator,
+  html[data-gddm-enabled="true"] .docs-toolbar-small-separator {
+    border-color: var(--gddm-border) !important;
+    background-color: var(--gddm-border) !important;
+  }
+
+  html[data-gddm-enabled="true"] .goog-toolbar-menu-button-dropdown,
+  html[data-gddm-enabled="true"] .goog-flat-menu-button-dropdown {
+    filter: var(--gddm-icon-filter);
+    opacity: 0.92;
+  }
+
+  /* =====================================================================
+     Crisp Sprite Icons & Inline GM3 SVGs (Protect Colour Pickers & Branding)
+     ===================================================================== */
+  html[data-gddm-enabled="true"] .docs-icon-img {
+    filter: var(--gddm-icon-filter);
+  }
+
+  html[data-gddm-enabled="true"] .docs-colormenupalette .docs-icon-img,
+  html[data-gddm-enabled="true"] .goog-palette-cell .docs-icon-img,
+  html[data-gddm-enabled="true"] .goog-color-menu-button-indicator,
+  html[data-gddm-enabled="true"] .docs-colormenupalette,
+  html[data-gddm-enabled="true"] .goog-palette-cell,
+  html[data-gddm-enabled="true"] .docs-colorpalette-cell-swatch,
+  html[data-gddm-enabled="true"] .docs-material-colorpalette-cell-swatch {
+    filter: none !important;
+  }
+
+  /* Recolour dark inline GM3 SVG glyphs outside branding & colour pickers */
+  html[data-gddm-enabled="true"] :is(
+    #docs-chrome,
+    #docs-bars,
+    #docs-toolbar-wrapper,
+    .left-sidebar-container,
+    .navigation-widget,
+    .goog-menu,
+    header#gb,
+    .docs-homescreen-gb-container,
+    [role="dialog"],
+    .docs-bubble
+  ) :is(svg, path, g)[fill="#444746"],
+  html[data-gddm-enabled="true"] :is(
+    #docs-chrome,
+    #docs-bars,
+    #docs-toolbar-wrapper,
+    .left-sidebar-container,
+    .navigation-widget,
+    .goog-menu,
+    header#gb,
+    .docs-homescreen-gb-container,
+    [role="dialog"],
+    .docs-bubble
+  ) :is(svg, path, g)[fill="#5f6368"],
+  html[data-gddm-enabled="true"] :is(
+    #docs-chrome,
+    #docs-bars,
+    #docs-toolbar-wrapper,
+    .left-sidebar-container,
+    .navigation-widget,
+    .goog-menu,
+    header#gb,
+    .docs-homescreen-gb-container,
+    [role="dialog"],
+    .docs-bubble
+  ) :is(svg, path, g)[fill="#1f1f1f"],
+  html[data-gddm-enabled="true"] :is(
+    #docs-chrome,
+    #docs-bars,
+    #docs-toolbar-wrapper,
+    .left-sidebar-container,
+    .navigation-widget,
+    .goog-menu,
+    header#gb,
+    .docs-homescreen-gb-container,
+    [role="dialog"],
+    .docs-bubble
+  ) :is(svg, path, g)[fill="#3c4043"],
+  html[data-gddm-enabled="true"] :is(
+    #docs-chrome,
+    #docs-bars,
+    #docs-toolbar-wrapper,
+    .left-sidebar-container,
+    .navigation-widget,
+    .goog-menu,
+    header#gb,
+    .docs-homescreen-gb-container,
+    [role="dialog"],
+    .docs-bubble
+  ) :is(svg, path, g)[fill="#202124"],
+  html[data-gddm-enabled="true"] :is(
+    #docs-chrome,
+    #docs-bars,
+    #docs-toolbar-wrapper,
+    .left-sidebar-container,
+    .navigation-widget,
+    .goog-menu,
+    header#gb,
+    .docs-homescreen-gb-container,
+    [role="dialog"],
+    .docs-bubble
+  ) :is(svg, path, g)[fill="#000"],
+  html[data-gddm-enabled="true"] :is(
+    #docs-chrome,
+    #docs-bars,
+    #docs-toolbar-wrapper,
+    .left-sidebar-container,
+    .navigation-widget,
+    .goog-menu,
+    header#gb,
+    .docs-homescreen-gb-container,
+    [role="dialog"],
+    .docs-bubble
+  ) :is(svg, path, g)[fill="#000000"],
+  html[data-gddm-enabled="true"] :is(
+    #docs-chrome,
+    #docs-bars,
+    #docs-toolbar-wrapper,
+    .left-sidebar-container,
+    .navigation-widget,
+    .goog-menu,
+    header#gb,
+    .docs-homescreen-gb-container,
+    [role="dialog"],
+    .docs-bubble
+  ) :is(svg, path, g)[fill="black"] {
+    fill: var(--gddm-text-primary) !important;
+  }
+
+  /* =====================================================================
+     Dropdown Menus, Context Menus & ARIA Popups
+     ===================================================================== */
+  html[data-gddm-enabled="true"] .goog-menu,
+  html[data-gddm-enabled="true"] .apps-hoverable-menu,
+  html[data-gddm-enabled="true"] .docs-material-menu,
+  html[data-gddm-enabled="true"] .goog-menu-vertical,
+  html[data-gddm-enabled="true"] [role="menu"],
+  html[data-gddm-enabled="true"] [role="listbox"],
+  html[data-gddm-enabled="true"] [role="dialog"],
+  html[data-gddm-enabled="true"] [role="tooltip"] {
+    background-color: var(--gddm-bg-elevated) !important;
+    border-color: var(--gddm-border) !important;
+    box-shadow: var(--gddm-shadow) !important;
+    color: var(--gddm-text-primary) !important;
+  }
+
+  html[data-gddm-enabled="true"] .goog-menuitem,
+  html[data-gddm-enabled="true"] .goog-menuitem-content,
+  html[data-gddm-enabled="true"] .goog-menuitem-accel,
+  html[data-gddm-enabled="true"] .goog-submenu-arrow,
+  html[data-gddm-enabled="true"] .goog-tristatemenuitem,
+  html[data-gddm-enabled="true"] [role="menuitem"],
+  html[data-gddm-enabled="true"] [role="option"] {
+    color: var(--gddm-text-primary) !important;
+  }
+
+  html[data-gddm-enabled="true"] .goog-menuitem-accel {
+    color: var(--gddm-text-secondary) !important;
+  }
+
+  html[data-gddm-enabled="true"] .goog-menuitem-highlight,
+  html[data-gddm-enabled="true"] .goog-menuitem-hover,
+  html[data-gddm-enabled="true"] .goog-menuitem:hover,
+  html[data-gddm-enabled="true"] [role="menuitem"]:hover,
+  html[data-gddm-enabled="true"] [role="option"]:hover {
+    background-color: var(--gddm-bg-hover) !important;
+    border-color: transparent !important;
+    color: var(--gddm-text-primary) !important;
+  }
+
+  html[data-gddm-enabled="true"] .goog-menuitem-disabled .goog-menuitem-content {
+    color: var(--gddm-text-secondary) !important;
+    opacity: 0.55;
+  }
+
+  html[data-gddm-enabled="true"] .goog-menuseparator {
+    border-top-color: var(--gddm-border) !important;
+  }
+
+  /* =====================================================================
+     Left Sidebar (Document Tabs, Outline & Collapsed Expand Button)
+     ===================================================================== */
+  html[data-gddm-enabled="true"] .left-sidebar-container,
+  html[data-gddm-enabled="true"] .left-sidebar-container-content,
+  html[data-gddm-enabled="true"] .navigation-widget,
+  html[data-gddm-enabled="true"] .navigation-widget-content,
+  html[data-gddm-enabled="true"] .navigation-widget-hat,
+  html[data-gddm-enabled="true"] .navigation-widget-header,
+  html[data-gddm-enabled="true"] .outlines-widget,
+  html[data-gddm-enabled="true"] .outlines-widget-chaptered,
+  html[data-gddm-enabled="true"] .docs-gm-sidebars,
+  html[data-gddm-enabled="true"] .chapter-container,
+  html[data-gddm-enabled="true"] .chapter-item-header {
+    background-color: var(--gddm-bg-chrome) !important;
+    color: var(--gddm-text-primary) !important;
+    border-color: var(--gddm-border) !important;
+  }
+
+  html[data-gddm-enabled="true"] .left-sidebar-container button,
+  html[data-gddm-enabled="true"] .left-sidebar-container [role="button"],
+  html[data-gddm-enabled="true"] .docs-companion-app-switcher-container button,
+  html[data-gddm-enabled="true"] .docs-companion-app-switcher-container [role="button"],
+  html[data-gddm-enabled="true"] .companion-collapser-button-container button,
+  html[data-gddm-enabled="true"] .companion-collapser-button-container [role="button"] {
+    background-color: transparent !important;
+    color: var(--gddm-text-primary) !important;
+    box-shadow: none !important;
+  }
+
+  html[data-gddm-enabled="true"] .left-sidebar-container button:hover,
+  html[data-gddm-enabled="true"] .left-sidebar-container [role="button"]:hover,
+  html[data-gddm-enabled="true"] .docs-companion-app-switcher-container button:hover,
+  html[data-gddm-enabled="true"] .docs-companion-app-switcher-container [role="button"]:hover,
+  html[data-gddm-enabled="true"] .companion-collapser-button-container button:hover,
+  html[data-gddm-enabled="true"] .companion-collapser-button-container [role="button"]:hover {
+    background-color: var(--gddm-bg-hover) !important;
+  }
+
+  html[data-gddm-enabled="true"] .left-sidebar-container-expand-button,
+  html[data-gddm-enabled="true"] .navigation-widget-floating-navigation-button {
+    background-color: var(--gddm-bg-elevated) !important;
+    color: var(--gddm-text-primary) !important;
+    border: 1px solid var(--gddm-border) !important;
+    box-shadow: var(--gddm-shadow) !important;
+  }
+
+  html[data-gddm-enabled="true"] .left-sidebar-container-expand-button:hover,
+  html[data-gddm-enabled="true"] .navigation-widget-floating-navigation-button:hover {
+    background-color: var(--gddm-bg-hover) !important;
+  }
+
+  html[data-gddm-enabled="true"] .navigation-item,
+  html[data-gddm-enabled="true"] .navigation-item-content,
+  html[data-gddm-enabled="true"] .chapter-item,
+  html[data-gddm-enabled="true"] .chapter-item-label,
+  html[data-gddm-enabled="true"] .chapter-item-label-and-buttons-container {
+    color: var(--gddm-text-secondary) !important;
+  }
+
+  html[data-gddm-enabled="true"] .navigation-item:hover,
+  html[data-gddm-enabled="true"] .chapter-item:hover {
+    background-color: var(--gddm-bg-surface) !important;
+    color: var(--gddm-text-primary) !important;
+  }
+
+  html[data-gddm-enabled="true"] .navigation-item-active,
+  html[data-gddm-enabled="true"] .navigation-item-active .navigation-item-content,
+  html[data-gddm-enabled="true"] .chapter-item-active,
+  html[data-gddm-enabled="true"] .chapter-item-active .chapter-item-label,
+  html[data-gddm-enabled="true"] .location-indicator-highlight {
+    background-color: var(--gddm-accent-soft) !important;
+    color: var(--gddm-text-primary) !important;
+  }
+
+  html[data-gddm-enabled="true"] .miniChapterSwitcherView,
+  html[data-gddm-enabled="true"] .outline-refresh .navigation-widget-unified-styling {
+    background-color: var(--gddm-bg-surface) !important;
+    border-color: var(--gddm-border) !important;
+    color: var(--gddm-text-primary) !important;
+  }
+
+  /* Right Companion Sidebar */
+  html[data-gddm-enabled="true"] .docs-companion-app-switcher-container,
+  html[data-gddm-enabled="true"] .companion-collapser-button-container,
+  html[data-gddm-enabled="true"] .app-switcher-button-container,
+  html[data-gddm-enabled="true"] .docs-explore-sidebar,
+  html[data-gddm-enabled="true"] .docs-dictionary-sidebar {
+    background-color: var(--gddm-bg-chrome) !important;
+    border-color: var(--gddm-border) !important;
+    color: var(--gddm-text-primary) !important;
+  }
+
+  /* =====================================================================
+     Rulers (Native High-Contrast Dark Styling - Horizontal & Vertical)
+     ===================================================================== */
+  html[data-gddm-enabled="true"] #kix-horizontal-ruler-container,
+  html[data-gddm-enabled="true"] #kix-vertical-ruler-container,
+  html[data-gddm-enabled="true"] #kix-horizontal-ruler,
+  html[data-gddm-enabled="true"] #kix-vertical-ruler,
+  html[data-gddm-enabled="true"] #docs-ruler-container,
+  html[data-gddm-enabled="true"] #kix-ruler,
+  html[data-gddm-enabled="true"] .kix-ruler,
+  html[data-gddm-enabled="true"] .docs-horizontal-ruler,
+  html[data-gddm-enabled="true"] .docs-vertical-ruler,
+  html[data-gddm-enabled="true"] .docs-ruler-inner,
+  html[data-gddm-enabled="true"] .docs-ruler-background,
+  html[data-gddm-enabled="true"] .docs-gm .docs-ruler-background,
+  html[data-gddm-enabled="true"] .docs-ruler-mask,
+  html[data-gddm-enabled="true"] .docs-ruler-corner,
+  html[data-gddm-enabled="true"] #kix-ruler-corner {
+    background-color: var(--gddm-bg-chrome) !important;
+    border-color: var(--gddm-border) !important;
+    filter: none !important;
+  }
+
+  html[data-gddm-enabled="true"] .docs-ruler-background-inner,
+  html[data-gddm-enabled="true"] .docs-gm .docs-ruler-background-inner,
+  html[data-gddm-enabled="true"] .kix-ruler-background-inner {
+    background-color: var(--gddm-bg-surface) !important;
+    border-color: var(--gddm-border) !important;
+  }
+
+  html[data-gddm-enabled="true"] .docs-ruler-face,
+  html[data-gddm-enabled="true"] .docs-ruler-face-inner,
+  html[data-gddm-enabled="true"] .docs-gm .docs-ruler-face,
+  html[data-gddm-enabled="true"] .kix-ruler-face {
+    background-color: transparent !important;
+    border-color: var(--gddm-border) !important;
+  }
+
+  html[data-gddm-enabled="true"] .docs-ruler-face-number,
+  html[data-gddm-enabled="true"] .docs-gm .docs-ruler-face-number,
+  html[data-gddm-enabled="true"] .kix-ruler-face-number {
+    color: var(--gddm-text-primary) !important;
+    fill: var(--gddm-text-primary) !important;
+    opacity: 0.92 !important;
+  }
+
+  html[data-gddm-enabled="true"] .docs-ruler-face-major-division,
+  html[data-gddm-enabled="true"] .docs-gm .docs-ruler-face-major-division,
+  html[data-gddm-enabled="true"] .kix-ruler-face-major-division {
+    background-color: var(--gddm-text-secondary) !important;
+    border-color: var(--gddm-text-secondary) !important;
+  }
+
+  html[data-gddm-enabled="true"] .docs-ruler-face-minor-division,
+  html[data-gddm-enabled="true"] .docs-ruler-face-first-division,
+  html[data-gddm-enabled="true"] .docs-gm .docs-ruler-face-minor-division,
+  html[data-gddm-enabled="true"] .docs-gm .docs-ruler-face-first-division,
+  html[data-gddm-enabled="true"] .kix-ruler-face-minor-division {
+    background-color: #555f75 !important;
+    border-color: #555f75 !important;
+  }
+
+  html[data-gddm-enabled="true"] .docs-ruler-indent-first-line,
+  html[data-gddm-enabled="true"] .docs-ruler-indent-start,
+  html[data-gddm-enabled="true"] .docs-ruler-indent-end {
+    filter: brightness(1.18);
+  }
+
+  /* =====================================================================
+     Workspace Backdrop & Floating Widgets
+     ===================================================================== */
+  html[data-gddm-enabled="true"] #docs-editor-container,
+  html[data-gddm-enabled="true"] #docs-editor,
+  html[data-gddm-enabled="true"] .kix-appview,
+  html[data-gddm-enabled="true"] .kix-appview-editor,
+  html[data-gddm-enabled="true"] .kix-appview-editor-container,
+  html[data-gddm-enabled="true"] .kix-zoomdocumentplugin-outer,
+  html[data-gddm-enabled="true"] .kix-rotatingtilemanager,
+  html[data-gddm-enabled="true"] .kix-rotatingtilemanager-content,
+  html[data-gddm-enabled="true"] .kix-paginateddocumentplugin {
+    background-color: var(--gddm-bg-base) !important;
+  }
+
+  html[data-gddm-enabled="true"] .kix-documentmetrics-widget,
+  html[data-gddm-enabled="true"] .docs-bubble,
+  html[data-gddm-enabled="true"] .docs-linkbubble-bubble,
+  html[data-gddm-enabled="true"] .kix-commentoverlayrenderer-normal,
+  html[data-gddm-enabled="true"] .docos-icon-button {
+    background-color: var(--gddm-bg-elevated) !important;
+    color: var(--gddm-text-primary) !important;
+    border: 1px solid var(--gddm-border) !important;
+    box-shadow: var(--gddm-shadow) !important;
+  }
+
+  html[data-gddm-enabled="true"] .docs-bubble a,
+  html[data-gddm-enabled="true"] .docs-linkbubble-bubble a {
+    color: var(--gddm-accent) !important;
+  }
+
+  /* Comments, Suggestions, Dialogs & Find-and-Replace */
+  html[data-gddm-enabled="true"] .docos-stream-view,
+  html[data-gddm-enabled="true"] .docos-anchoreddocoview,
+  html[data-gddm-enabled="true"] .docos-docoview-rootstructured,
+  html[data-gddm-enabled="true"] .docos-replyview,
+  html[data-gddm-enabled="true"] .docos-input,
+  html[data-gddm-enabled="true"] .docos-docoview-tesla-conflict,
+  html[data-gddm-enabled="true"] .docos-layout-vertical .docos-anchoreddocoview-content {
+    background-color: var(--gddm-bg-surface) !important;
+    color: var(--gddm-text-primary) !important;
+    border-color: var(--gddm-border) !important;
+    box-shadow: var(--gddm-shadow) !important;
+  }
+
+  html[data-gddm-enabled="true"] .docos-input-textarea,
+  html[data-gddm-enabled="true"] .docos-replyview-body,
+  html[data-gddm-enabled="true"] .docos-author,
+  html[data-gddm-enabled="true"] .docos-replyview-static {
+    background-color: transparent !important;
+    color: var(--gddm-text-primary) !important;
+  }
+
+  html[data-gddm-enabled="true"] .docos-timestamp {
+    background-color: transparent !important;
+    color: var(--gddm-text-secondary) !important;
+  }
+
+  html[data-gddm-enabled="true"] .modal-dialog,
+  html[data-gddm-enabled="true"] .modal-dialog-title,
+  html[data-gddm-enabled="true"] .modal-dialog-content,
+  html[data-gddm-enabled="true"] .modal-dialog-buttons,
+  html[data-gddm-enabled="true"] .docs-dialog,
+  html[data-gddm-enabled="true"] .kix-findandreplace-dialog,
+  html[data-gddm-enabled="true"] .docs-findinput-container,
+  html[data-gddm-enabled="true"] .docs-butterbar-container .jfk-butterBar {
+    background-color: var(--gddm-bg-elevated) !important;
+    color: var(--gddm-text-primary) !important;
+    border-color: var(--gddm-border) !important;
+  }
+
+  html[data-gddm-enabled="true"] .modal-dialog input[type="text"],
+  html[data-gddm-enabled="true"] .modal-dialog input[type="search"],
+  html[data-gddm-enabled="true"] .modal-dialog textarea,
+  html[data-gddm-enabled="true"] .kix-findandreplace-dialog input {
+    background-color: var(--gddm-bg-surface) !important;
+    color: var(--gddm-text-primary) !important;
+    border-color: var(--gddm-border) !important;
+  }
+
+  /* Dialog, Modal & Comment Buttons */
+  html[data-gddm-enabled="true"] .modal-dialog button,
+  html[data-gddm-enabled="true"] .docs-dialog button,
+  html[data-gddm-enabled="true"] .docos-stream-view button,
+  html[data-gddm-enabled="true"] [role="dialog"] button,
+  html[data-gddm-enabled="true"] .jfk-button-standard,
+  html[data-gddm-enabled="true"] .jfk-button-default,
+  html[data-gddm-enabled="true"] .docs-material-button-flat-default,
+  html[data-gddm-enabled="true"] .docs-material-button-raised-default {
+    background-color: var(--gddm-bg-surface) !important;
+    color: var(--gddm-text-primary) !important;
+    border-color: var(--gddm-border) !important;
+  }
+
+  html[data-gddm-enabled="true"] .modal-dialog button:hover,
+  html[data-gddm-enabled="true"] .docs-dialog button:hover,
+  html[data-gddm-enabled="true"] .docos-stream-view button:hover,
+  html[data-gddm-enabled="true"] [role="dialog"] button:hover,
+  html[data-gddm-enabled="true"] .jfk-button-standard:hover,
+  html[data-gddm-enabled="true"] .jfk-button-default:hover,
+  html[data-gddm-enabled="true"] .docs-material-button-flat-default:hover,
+  html[data-gddm-enabled="true"] .docs-material-button-raised-default:hover {
+    background-color: var(--gddm-bg-hover) !important;
+  }
+
+  html[data-gddm-enabled="true"] .jfk-button-action,
+  html[data-gddm-enabled="true"] .docs-material-button-raised-primary,
+  html[data-gddm-enabled="true"] .docs-material-button-fill-primary {
+    background-color: var(--gddm-accent-strong) !important;
+    color: #f0f6ff !important;
+    border-color: var(--gddm-accent) !important;
+  }
+
+  /* =====================================================================
+     Google Docs Document Canvas (when Dark Document Page is enabled)
+     ===================================================================== */
+  html[data-gddm-enabled="true"][data-gddm-dark-page="true"] .kix-page-paginated,
+  html[data-gddm-enabled="true"][data-gddm-dark-page="true"] .kix-page,
+  html[data-gddm-enabled="true"][data-gddm-dark-page="true"] .kix-pageless-background,
+  html[data-gddm-enabled="true"][data-gddm-dark-page="true"] .kix-page-content-wrapper,
+  html[data-gddm-enabled="true"][data-gddm-dark-page="true"] .kix-page-canvas-compact-mode {
+    background-color: var(--gddm-page-bg) !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.78) !important;
+    border: 1px solid var(--gddm-border) !important;
+  }
+
+  html[data-gddm-enabled="true"][data-gddm-dark-page="true"] canvas.kix-canvas-tile-content {
+    filter: var(--gddm-page-filter) !important;
+  }
+
+  /* Single-level caret inversion (do NOT filter parent .kix-cursor) */
+  html[data-gddm-enabled="true"][data-gddm-dark-page="true"] .kix-cursor-caret {
+    filter: invert(1) hue-rotate(180deg) !important;
+  }
+
+  /* Keep selection overlay crisp against dark canvas */
+  html[data-gddm-enabled="true"][data-gddm-dark-page="true"] .kix-canvas-tile-selection {
+    opacity: 0.92;
+  }
+
+  /* =====================================================================
+     Google Docs Homescreen & Template Gallery ([data-gddm-view="home"])
+     ===================================================================== */
+  html[data-gddm-enabled="true"][data-gddm-view="home"] body,
+  html[data-gddm-enabled="true"][data-gddm-view="home"] header,
+  html[data-gddm-enabled="true"][data-gddm-view="home"] #gb,
+  html[data-gddm-enabled="true"][data-gddm-view="home"] #gb > div,
+  html[data-gddm-enabled="true"][data-gddm-view="home"] [role="main"],
+  html[data-gddm-enabled="true"][data-gddm-view="home"] [role="banner"],
+  html[data-gddm-enabled="true"][data-gddm-view="home"] [role="navigation"],
+  html[data-gddm-enabled="true"] header#gb,
+  html[data-gddm-enabled="true"] .docs-homescreen-gb-container,
+  html[data-gddm-enabled="true"] .docs-homescreen-container,
+  html[data-gddm-enabled="true"] .docs-homescreen-templates-bar,
+  html[data-gddm-enabled="true"] .docs-homescreen-templates-templateview,
+  html[data-gddm-enabled="true"] .docs-homescreen-item-section,
+  html[data-gddm-enabled="true"] .docs-homescreen-floater-header,
+  html[data-gddm-enabled="true"] .docs-homescreen-list-header {
+    background-color: var(--gddm-bg-base) !important;
+    color: var(--gddm-text-primary) !important;
+    border-color: var(--gddm-border) !important;
+  }
+
+  html[data-gddm-enabled="true"][data-gddm-view="home"] .docs-homescreen-templates-bar {
+    background-color: var(--gddm-bg-chrome) !important;
+  }
+
+  html[data-gddm-enabled="true"] .docs-homescreen-grid-item,
+  html[data-gddm-enabled="true"] .docs-homescreen-list-item,
+  html[data-gddm-enabled="true"] .docs-homescreen-templates-templateview-showcase,
+  html[data-gddm-enabled="true"] .docs-homescreen-templates-templateview-metadata {
+    background-color: var(--gddm-bg-surface) !important;
+    color: var(--gddm-text-primary) !important;
+    border-color: var(--gddm-border) !important;
+  }
+
+  html[data-gddm-enabled="true"] .docs-homescreen-grid-item:hover,
+  html[data-gddm-enabled="true"] .docs-homescreen-list-item:hover {
+    background-color: var(--gddm-bg-elevated) !important;
+    border-color: var(--gddm-accent) !important;
+  }
+
+  html[data-gddm-enabled="true"] .docs-homescreen-grid-item-title,
+  html[data-gddm-enabled="true"] .docs-homescreen-list-item-title,
+  html[data-gddm-enabled="true"] .docs-homescreen-templates-templateview-title,
+  html[data-gddm-enabled="true"] .docs-homescreen-floater-header-title {
+    color: var(--gddm-text-primary) !important;
+  }
+
+  html[data-gddm-enabled="true"] .docs-homescreen-grid-item-time,
+  html[data-gddm-enabled="true"] .docs-homescreen-list-item-time,
+  html[data-gddm-enabled="true"] .docs-homescreen-list-item-owner,
+  html[data-gddm-enabled="true"] .docs-homescreen-templates-templateview-caption {
+    color: var(--gddm-text-secondary) !important;
+  }
+
+  /* Invert bright white document & template thumbnails when dark page is active */
+  html[data-gddm-enabled="true"][data-gddm-dark-page="true"] .docs-homescreen-grid-item-thumbnail,
+  html[data-gddm-enabled="true"][data-gddm-dark-page="true"] .docs-homescreen-templates-templateview-preview {
+    filter: invert(0.9) hue-rotate(180deg) brightness(0.92);
+    border-color: var(--gddm-border) !important;
+  }
+
+  html[data-gddm-enabled="true"] header#gb form,
+  html[data-gddm-enabled="true"] header#gb input[type="text"],
+  html[data-gddm-enabled="true"] .gb_Qe,
+  html[data-gddm-enabled="true"] .gb_Le {
+    background-color: var(--gddm-bg-surface) !important;
+    color: var(--gddm-text-primary) !important;
+    border-color: var(--gddm-border) !important;
+  }
+
+  html[data-gddm-enabled="true"] header#gb input[type="text"]::placeholder {
+    color: var(--gddm-text-secondary) !important;
+  }
+
+  /* =====================================================================
+     Google Sheets
+     ===================================================================== */
+  html[data-gddm-enabled="true"][data-gddm-app="sheets"] #formula-bar,
+  html[data-gddm-enabled="true"][data-gddm-app="sheets"] #formula-bar-name-box-wrapper,
+  html[data-gddm-enabled="true"][data-gddm-app="sheets"] #t-formula-bar-input,
+  html[data-gddm-enabled="true"][data-gddm-app="sheets"] .cell-input,
+  html[data-gddm-enabled="true"][data-gddm-app="sheets"] .docs-sheet-container-bar,
+  html[data-gddm-enabled="true"][data-gddm-app="sheets"] .docs-sheet-tab,
+  html[data-gddm-enabled="true"][data-gddm-app="sheets"] .docs-sheet-tab-outer-box,
+  html[data-gddm-enabled="true"][data-gddm-app="sheets"] .grid-bottom-bar {
+    background-color: var(--gddm-bg-chrome) !important;
+    color: var(--gddm-text-primary) !important;
+    border-color: var(--gddm-border) !important;
+  }
+
+  html[data-gddm-enabled="true"][data-gddm-app="sheets"] .docs-sheet-active-tab,
+  html[data-gddm-enabled="true"][data-gddm-app="sheets"] .docs-sheet-active-tab .docs-sheet-tab-outer-box {
+    background-color: var(--gddm-bg-elevated) !important;
+    color: var(--gddm-accent) !important;
+  }
+
+  html[data-gddm-enabled="true"][data-gddm-app="sheets"][data-gddm-dark-page="true"] #waffle-grid-container canvas {
+    filter: var(--gddm-page-filter) !important;
+  }
+
+  /* =====================================================================
+     Google Slides (dark studio chrome, true-colour slide canvas)
+     ===================================================================== */
+  html[data-gddm-enabled="true"][data-gddm-app="slides"] #filmstrip,
+  html[data-gddm-enabled="true"][data-gddm-app="slides"] #workspace-container,
+  html[data-gddm-enabled="true"][data-gddm-app="slides"] #workspace,
+  html[data-gddm-enabled="true"][data-gddm-app="slides"] #speakernotes,
+  html[data-gddm-enabled="true"][data-gddm-app="slides"] #speakernotes-workspace,
+  html[data-gddm-enabled="true"][data-gddm-app="slides"] .punch-filmstrip-scroll {
+    background-color: var(--gddm-bg-base) !important;
+    color: var(--gddm-text-primary) !important;
+    border-color: var(--gddm-border) !important;
+  }
+
+  html[data-gddm-enabled="true"][data-gddm-app="slides"] .punch-viewer-speakernotes-text-body-zoomable {
+    color: var(--gddm-text-primary) !important;
+  }
+
+  /* =====================================================================
+     Google Forms
+     ===================================================================== */
+  html[data-gddm-enabled="true"][data-gddm-app="forms"] body,
+  html[data-gddm-enabled="true"][data-gddm-app="forms"] .freebirdFormviewerViewFormContentWrapper,
+  html[data-gddm-enabled="true"][data-gddm-app="forms"] .Uc2NEf {
+    background-color: var(--gddm-bg-base) !important;
+    color: var(--gddm-text-primary) !important;
+  }
+
+  html[data-gddm-enabled="true"][data-gddm-app="forms"] .geS5n,
+  html[data-gddm-enabled="true"][data-gddm-app="forms"] .RVEQke,
+  html[data-gddm-enabled="true"][data-gddm-app="forms"] .freebirdFormviewerViewHeaderHeader,
+  html[data-gddm-enabled="true"][data-gddm-app="forms"] .freebirdFormviewerViewItemsItemItem,
+  html[data-gddm-enabled="true"][data-gddm-app="forms"] .freebirdFormeditorViewItemcardRoot {
+    background-color: var(--gddm-bg-surface) !important;
+    color: var(--gddm-text-primary) !important;
+    border-color: var(--gddm-border) !important;
+  }
+
+  html[data-gddm-enabled="true"][data-gddm-app="forms"] input,
+  html[data-gddm-enabled="true"][data-gddm-app="forms"] textarea {
+    background-color: var(--gddm-bg-elevated) !important;
+    color: var(--gddm-text-primary) !important;
+    border-color: var(--gddm-border) !important;
+  }
+}
+
+/* =====================================================================
+   Print & PDF Export Safety Reset
+   ===================================================================== */
+@media print {
+  html,
+  body,
+  canvas,
+  .kix-page,
+  .kix-page-paginated,
+  .kix-canvas-tile-content,
+  .kix-cursor-caret,
+  .docs-icon-img,
+  .goog-toolbar-menu-button-dropdown,
+  .goog-flat-menu-button-dropdown,
+  #kix-horizontal-ruler,
+  #kix-vertical-ruler,
+  .docs-ruler-background,
+  .docs-ruler-background-inner,
+  .docs-ruler-indent-first-line,
+  .docs-ruler-indent-start,
+  .docs-ruler-indent-end,
+  #waffle-grid-container canvas,
+  .docs-homescreen-grid-item-thumbnail,
+  .docs-homescreen-templates-templateview-preview {
+    filter: none !important;
+    background: initial !important;
+    color: initial !important;
+    box-shadow: none !important;
+    border-color: initial !important;
+  }
+}

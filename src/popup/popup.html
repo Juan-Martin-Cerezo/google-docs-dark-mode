@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Docs Dark Mode</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="header">
+      <div class="brand">
+        <img class="brand-icon" src="../../icons/icon-48.png" alt="Docs Dark Mode" width="22" height="22">
+        <h1 class="title">Docs Dark Mode</h1>
+      </div>
+      <span id="status-badge" class="badge badge-active">Active</span>
+    </header>
+
+    <section class="panel">
+      <div class="row">
+        <label class="row-text" for="toggle-enabled">
+          <span class="row-label">Dark Mode</span>
+          <span class="row-sub">Apply dark theme across docs.google.com</span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="toggle-enabled">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row" id="dark-page-row">
+        <label class="row-text" for="toggle-dark-page">
+          <span class="row-label">Dark Document Page</span>
+          <span class="row-sub">Invert page canvas (Docs &amp; Sheets)</span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="toggle-dark-page">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel" id="theme-panel">
+      <div class="section-label">Theme</div>
+      <div class="segmented" role="group" aria-label="Theme selection">
+        <button type="button" class="theme-btn" data-theme="obsidian">
+          <span class="dot dot-obsidian"></span>
+          <span>Obsidian</span>
+        </button>
+        <button type="button" class="theme-btn" data-theme="midnight">
+          <span class="dot dot-midnight"></span>
+          <span>Midnight</span>
+        </button>
+        <button type="button" class="theme-btn" data-theme="warm">
+          <span class="dot dot-warm"></span>
+          <span>Warm</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="panel" id="brightness-panel">
+      <div class="range-header">
+        <label class="section-label" for="brightness-slider">Page Brightness</label>
+        <span id="brightness-value" class="value-chip">90%</span>
+      </div>
+      <input type="range" id="brightness-slider" min="70" max="110" step="1" value="90">
+    </section>
+
+    <footer class="footer">
+      <span>Shortcut: <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd></span>
+      <span>docs.google.com only</span>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
